@@ -23,6 +23,28 @@ Projet universitaire M1 MIASHS 2026–2027 : prévision de la consommation élec
 - Pour les prévisions, respecter la chronologie et éviter les fuites de données entre entraînement et évaluation.
 - Garder les chemins portables et documenter les commandes nécessaires.
 
+## Gestion des tâches et versionnement
+
+- Décomposer chaque mission en tâches cohérentes et autonomes.
+- Associer chaque tâche terminée, vérifiée et validée à un commit. Versionner les tâches indépendantes dès qu’elles remplissent ces conditions, selon les autorisations de la mission.
+- Privilégier les commits atomiques et les messages explicites.
+- Exécuter les tests pertinents avant chaque commit.
+- Examiner les modifications et sélectionner explicitement les fichiers à versionner.
+- Publier régulièrement les commits sur GitHub après validation et autorisation.
+- Respecter les autorisations de versionnement définies pour chaque mission.
+- Ne jamais antidater les commits, fabriquer un historique ou réécrire artificiellement les contributions.
+- Ne jamais versionner les données ignorées, les fichiers temporaires ou les informations confidentielles.
+
+## Suivi du projet
+
+- Maintenir un tableau Kanban associé au dépôt GitHub.
+- Utiliser quatre statuts nommés « À faire », « En cours », « À valider » et « Terminé ».
+- Donner à chaque tâche un intitulé précis, une description, des critères de validation et, lorsque cela est pertinent, les références aux livrables et aux commits.
+- Identifier les tâches facultatives et les éventuels blocages.
+- Actualiser le tableau après chaque changement significatif de l’état d’avancement.
+- Considérer une tâche produisant des modifications dans le dépôt comme terminée lorsque ses livrables sont validés, versionnés et publiés.
+- Clôturer les tâches administratives sur la base de leur résultat documenté.
+
 ## Vérification et communication
 
 - Exécuter les contrôles pertinents pour les changements réalisés.
