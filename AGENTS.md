@@ -4,6 +4,15 @@
 
 Projet universitaire M1 MIASHS 2026–2027 : prévision de la consommation électrique en France par Machine Learning.
 
+## Participation personnelle et accompagnement pédagogique
+
+- Présenter ce travail comme un projet universitaire de Data Science du Master 1 MIASHS à l’Université Paul-Valéry Montpellier 3. Ne pas le qualifier de TER.
+- Pour chaque mission, distinguer avant exécution les contributions personnelles réservées, les besoins d’accompagnement pédagogique et les opérations techniques, complexes ou répétitives confiées à Codex.
+- Choisir les méthodes selon la question scientifique. Mobiliser les enseignements pertinents sans chercher à couvrir tout le programme. Distinguer les supports de cours effectivement consultés avec ChatGPT de ceux qui restent inaccessibles.
+- Privilégier des exercices courts sur de petits échantillons, des calculs manuels, des fonctions Python accessibles, des notebooks Jupyter, des graphiques et leur interprétation statistique. Adapter la charge au temps disponible et aux modalités de rendu confirmées.
+- Sans autorisation explicite, laisser les exercices, le code et les interprétations réservés à l’étudiant sans solution. Préparer les données et les consignes, puis accompagner la vérification des travaux transmis.
+- Distinguer les apports personnels, assistés et automatisés. N’attribuer que les contributions réellement effectuées. Après vérification, validation et autorisation, isoler les contributions personnelles dans des commits identifiables.
+
 ## Protection du travail et autorisations
 
 - Examiner les fichiers existants et l'état Git avant toute modification.
