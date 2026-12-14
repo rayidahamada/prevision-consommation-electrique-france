@@ -141,6 +141,10 @@ Les rapports sont datés et peuvent décrire des états historiques : lire leurs
 
 Ces étapes sont prévues ; aucun résultat prédictif n'est annoncé à ce stade.
 
+## Suivi du projet
+
+Le [tableau Kanban GitHub Projects](https://github.com/users/rayidahamada/projects/1/views/2) regroupe les fiches du dépôt selon quatre statuts (« À faire », « En cours », « À valider » et « Terminé »). Chaque fiche précise les critères de validation, la catégorie, la priorité, le caractère facultatif et les éventuels blocages. Les fiches historiques, créées rétrospectivement, renvoient aux livrables et aux commits publiés. La consultation du tableau privé nécessite un droit d’accès au projet GitHub.
+
 ## Versionnement
 
 Dépôt distant : https://github.com/rayidahamada/prevision-consommation-electrique-france
