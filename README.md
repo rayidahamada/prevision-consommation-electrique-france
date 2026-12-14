@@ -4,7 +4,7 @@ Projet universitaire M1 MIASHS 2026–2027 : prévision de la consommation élec
 
 L'objectif est de prévoir la consommation électrique française sur les **24 prochaines heures**, à partir de données officielles RTE diffusées par ODRÉ. Le périmètre étudié est la France métropolitaine hors Corse.
 
-Le terme « J+1 » désigne ici l'objectif général du projet : la définition de l'instant d'émission et de la fenêtre cible reste à valider. Une fenêtre de 24 heures écoulées ne correspond pas toujours au jour civil français suivant, qui peut compter 23 ou 25 heures aux changements d'heure.
+Le benchmark rétrospectif de la Mission 012 retient une émission quotidienne à 00:00 UTC pour les 24 prochaines heures écoulées. Le jour civil français suit un autre calendrier et peut compter 23 ou 25 heures aux changements d'heure.
 
 Source officielle : [ODRÉ — Consommation quotidienne brute](https://odre.opendatasoft.com/explore/dataset/consommation-quotidienne-brute/). Le champ électrique est publié en MW au pas demi-horaire. Les colonnes gazières du même jeu ne constituent pas la cible électrique. La licence indiquée est la Licence Ouverte 2.0 ; la provenance et la date de mise à jour de la version réutilisée doivent rester documentées.
 
@@ -28,7 +28,7 @@ Les approches envisagées sont la régression linéaire, Random Forest et Gradie
 - Une étude exploratoire éCO₂mix examine la récupération d'observations récentes pour une éventuelle application web, présentée ci-dessous.
 - Des tests automatisés couvrent l'acquisition simulée, l'audit et les préparations sur données synthétiques. Les résultats d'exécution sont consignés dans les rapports de mission.
 
-Aucune construction de variables prédictives, modélisation ou évaluation de performances n'a encore été réalisée.
+La Mission 012 a construit des jeux supervisés distincts pour A et B, avec variables calendaires et historiques, cibles en MW et masques de qualité et de disponibilité. Les jeux locaux sont destinés à un benchmark conditionnel sur archive révisée. Leur validation scientifique précède la modélisation et l'évaluation de performances.
 
 ## Limites scientifiques ouvertes
 
@@ -70,7 +70,7 @@ AGENTS.md           # Règles de développement
 
 Les dossiers vides sont conservés avec des fichiers `.gitkeep`. Ne pas ajouter de données volumineuses, confidentielles ou de secrets au dépôt.
 
-**Les données brutes, la grille demi-horaire et les CSV horaires ne sont pas disponibles dans GitHub.** Un clone ne fournit donc pas l'instantané historique. Sa reproduction exacte exige l'accès à une copie conservée séparément et la vérification de son SHA-256. Une nouvelle acquisition depuis le portail vivant peut contenir des données différentes.
+**Les données brutes, la grille demi-horaire, les CSV horaires et les jeux supervisés sont conservés localement.** La reproduction exacte exige l'accès à une copie de l'instantané historique conservée séparément et la vérification de son SHA-256. Une nouvelle acquisition depuis le portail vivant peut contenir des données différentes.
 
 Les artefacts générés dans `models/` sont exclus de Git ; seuls `.gitkeep` et un éventuel `README.md` y sont autorisés par les règles actuelles. Les extensions usuelles de modèles sérialisés sont également ignorées dans tout le dépôt. La provenance et les procédures de génération des futurs modèles devront être documentées sans publier leurs binaires.
 
@@ -112,6 +112,7 @@ Exécuter ces commandes depuis la racine du dépôt. Les tests sont synthétique
 - [Diagnostic temporel](src/diagnostic_temporel.py) : diagnostic de l'instantané historique, avec assertions propres à cette version.
 - [Préparation demi-horaire](src/preparer_electricite.py) : grille UTC, traitement explicite des conflits/absences et provenance.
 - [Préparation horaire expérimentale](src/preparer_horaire_experimental.py) : deux hypothèses séparées, qualité et bornes communes.
+- [Construction des jeux supervisés](src/construire_jeux_supervises.py) : variables, cibles et masques A/B, avec délai d'accès hypothétique paramétrable et manifeste local.
 
 Consulter les commandes réellement utilisées dans les rapports ci-dessous. Les scripts de préparation offrent des chemins explicites et refusent d'écraser leurs sorties. Ne pas relancer une acquisition volumineuse ou une reconstruction sans validation de la version et des chemins ; aucun téléchargement automatique n'est déclenché par le dépôt.
 
@@ -128,15 +129,15 @@ Consulter les commandes réellement utilisées dans les rapports ci-dessous. Les
 - [Corrections documentaires et préparation du commit](reports/mission_009_bis_preparation_commit.md).
 - [Synthèse de l'analyse exploratoire — Mission 010](reports/010_synthese_exploratoire.md), accompagnée du [notebook exécuté](notebooks/010_analyse_exploratoire.ipynb).
 - [Protocole de prévision et d'évaluation — Mission 011](reports/011_protocole_prevision_evaluation.md).
+- [Construction des jeux supervisés — Mission 012](reports/012_construction_jeux_supervises.md).
 
 Les rapports sont datés et peuvent décrire des états historiques : lire leurs compléments pour connaître les vérifications ultérieures. Les limites et hypothèses ne constituent pas des résultats de prévision.
 
 ## Prochaines étapes du projet
 
-1. Préparer la Mission 012 en précisant les choix encore ouverts du protocole de Mission 011 : cible, disponibilité des historiques et panel de comparaison, sans lever par hypothèse les incertitudes physiques des scénarios A/B.
-2. Construire les variables explicatives en respectant leur disponibilité à l'origine.
-3. Entraîner les modèles envisagés et des références naïves.
-4. Effectuer une validation chronologique, puis une évaluation finale sur un test réservé, avec MAE et RMSE. Documenter les choix issus de l'exploration de toute la période : une période déjà explorée ne constitue pas un test entièrement inédit.
+1. Valider scientifiquement les jeux supervisés et les choix de la Mission 012.
+2. Ajuster les modèles candidats et appliquer les références naïves selon les masques validés.
+3. Effectuer une validation chronologique, puis une évaluation finale sur le bloc 2025 avec MAE et RMSE. Documenter l'exposition de ce bloc pendant l'analyse exploratoire.
 
 Ces étapes sont prévues ; aucun résultat prédictif n'est annoncé à ce stade.
 

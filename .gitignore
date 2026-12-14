@@ -30,6 +30,7 @@ data/raw/*
 # Tables dérivées volumineuses, reproductibles par les scripts de préparation
 /data/processed/*.jsonl
 /data/processed/electricite_horaire_hypothese_*.csv
+/data/processed/mission_012_*/
 
 # Artefacts de modèles : aucun binaire généré dans Git
 /models/*
